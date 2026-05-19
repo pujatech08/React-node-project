@@ -1,11 +1,31 @@
-import React, { useState} from 'react';
+import React, { useState,useEffect} from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const SignUp =()=>{
       const [name, setName] = useState("");
       const [password, setPassword] = useState("");
       const [email, setEmail] = useState("");
+      const navigate = useNavigate();
 
-      const collectData = () =>{
+      useEffect(()=>{
+          const auth = localStorage.getItem("user");
+          if(auth){
+              navigate("/");
+          }   
+      },[])
+      const collectData = async() =>{
+          let result = await fetch("http://localhost:5000/register",{
+              method:"POST",
+              body:JSON.stringify({name,email,password}),
+              headers:{
+                  "Content-Type":"application/json"
+              }
+          })
+          let data = await result.json();
+          localStorage.setItem("user",JSON.stringify(data));
+          if(data){
+              navigate("/");
+          }
           
       }
       return(
